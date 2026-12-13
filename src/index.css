@@ -1211,9 +1211,19 @@ footer a:hover {
 
 
 @media (min-width: 300px) and (max-width: 1050px) {
+  /* Asad */
   .nav nav {
     gap: 16px;
     width: 50%;
+  }
+
+  .nav .logo {
+    margin-left: 0;
+    margin-right: 15px;
+  }
+
+  .info {
+    height: auto;
   }
 
   .center h2 {
