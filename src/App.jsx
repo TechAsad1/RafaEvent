@@ -534,7 +534,7 @@ function Contact() {
         <div className="cinfo reveal">
           <h2>Let’s plan your<br />big day together</h2>
           <p>Whether it is an intimate ceremony or a grand celebration, our team will take care of every detail.</p>
-          {[["📍", "Location", "1121 Costanza Lakeside, Lake Como"], ["📞", "Phone", "+(123) 456 – 789 00"], ["✉️", "Email", "hi@wedfully.com"], ["🕘", "Working Hours", "Mon – Sat, 10:00 AM – 7:00 PM"]].map(([ic, t, v]) => (
+          {[["📍", "Location", "Rufi Lake Drive"], ["📞", "Phone", "+(91) 316 – 2290 197"], ["✉️", "Email", "hi@wedfully.com"], ["🕘", "Working Hours", "Mon – Sat, 10:00 AM – 7:00 PM"]].map(([ic, t, v]) => (
             <div className="citem" key={t}><span>{ic}</span><div><h5>{t}</h5><p>{v}</p></div></div>
           ))}
         </div>
