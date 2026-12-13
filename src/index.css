@@ -1211,6 +1211,7 @@ footer a:hover {
 
 
 @media (min-width: 300px) and (max-width: 1050px) {
+
   /* Asad */
   .nav nav {
     gap: 16px;
@@ -1224,6 +1225,15 @@ footer a:hover {
 
   .info {
     height: auto;
+  }
+
+  .icard {
+    height: auto;
+  }
+
+  .journey .sticky {
+    height: auto;
+    padding-bottom: 50px;
   }
 
   .center h2 {
