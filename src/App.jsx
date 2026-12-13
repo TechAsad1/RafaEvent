@@ -23,15 +23,6 @@ import w12 from "./images/w12.jpg";
 import w13 from "./images/w13.jpg";
 import w14 from "./images/w14.jpg";
 
-import g1 from "./images/g1.png";
-import g2 from "./images/g2.png";
-import g3 from "./images/g3.png";
-import g4 from "./images/g4.png";
-import g5 from "./images/g5.png";
-import g6 from "./images/g6.png";
-import g7 from "./images/g7.png";
-import g8 from "./images/g8.png";
-
 
 const fl = (p, c) => p.map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c[i % c.length]}"/>`).join("");
 const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -22 L6 -6 L22 0 L6 6 L0 22 L-6 6 L-22 0 L-6 -6Z" fill="#fff"/>`;
@@ -109,30 +100,6 @@ function HeroBg() {
     : <video ref={vid} className="herobg" autoPlay muted loop playsInline src={bgVideo} onError={() => setFail(true)} />;
 }
 
-const Rose = ({ y }) => (
-  <g transform={`translate(8 ${y})`}>{[[0, 0, 46, "#fbd9de"], [4, -2, 34, "#f6b9c3"], [8, -4, 22, "#fde6ea"], [10, -4, 10, "#f2a4b2"]].map(([x, yy, r, f], i) => <circle key={i} cx={x} cy={yy} r={r} fill={f} />)}</g>
-);
-const Roses = () => (
-  <svg className="roses" viewBox="0 0 76 340" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
-    <path d="M10 120 Q34 190 12 245" stroke="#8fb08f" strokeWidth="2" fill="none" />
-    <ellipse cx="32" cy="150" rx="6" ry="22" transform="rotate(-40 32 150)" fill="#8fb08f" /><ellipse cx="42" cy="186" rx="5" ry="22" transform="rotate(35 42 186)" fill="#d9b86a" />
-    <ellipse cx="24" cy="214" rx="6" ry="22" transform="rotate(-30 24 214)" fill="#a9c3a0" /><ellipse cx="46" cy="238" rx="5" ry="20" transform="rotate(40 46 238)" fill="#d9b86a" />
-    <Rose y={70} /><Rose y={275} />
-    <circle cx="34" cy="322" r="3" fill="#8a7fb8" /><circle cx="42" cy="328" r="3" fill="#8a7fb8" /><circle cx="26" cy="330" r="3" fill="#8a7fb8" />
-  </svg>
-);
-const Corner = ({ c }) => (
-  <svg className={"co " + c} viewBox="0 0 46 46" aria-hidden="true">
-    <path d="M2 2 H30 C38 2 40 10 35 13 C30 16 25 11 28 7 M2 2 V30 C2 38 10 40 13 35 C16 30 11 25 7 28 M10 10 C20 12 26 20 28 30 M10 10 C12 20 20 26 30 28" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-    <circle cx="20" cy="20" r="3" fill="#fff" />
-  </svg>
-);
-
-const Gallery_IMAGES = [
-  g1, g2, g3, g4, g5, g6, g7,
-  w8
-];
-
 const WEDDING_IMAGES = [
   w1, w2, w3, w4, w5, w6, w7,
   w8, w9, w10, w11, w12, w13, w14
@@ -171,7 +138,6 @@ function Home() {
   const journeyRef = useRef(null), titleRef = useRef(null), trackRef = useRef(null), wrapRef = useRef(null);
   const [active, setActive] = useState(0);
   const [step, setStep] = useState(0);
-  const [sent, setSent] = useState(false);
   const galleryTrackRef = useRef(null);
 
   const moveGallery = (direction) => {
@@ -253,25 +219,30 @@ function Home() {
 
       {/* 2. SAVE THE DATE */}
       <section id="save" className="save">
-      {FLOATS.map((f, i) => (
-        <div
-          key={i}
-          className="float"
-          style={{
-            left: f.l,
-            right: f.r,
-            width: f.w,
-            height: f.h,
-            animationDuration: `${f.d}s`,
-            animationDelay: `${f.dl}s`
-          }}
-        >
-          <img
-            src={WEDDING_IMAGES[i % WEDDING_IMAGES.length]}
-            alt="Wedding"
-          />
-        </div>
-      ))}      
+{FLOATS.map((f, i) => (
+  <div
+    key={i}
+    className="float"
+    style={{
+      left: f.l,
+      right: f.r,
+      width: f.w,
+      height: f.h,
+      animationDuration: `${f.d}s`,
+      animationDelay: `${f.dl}s`
+    }}
+  >
+    <img
+      src={WEDDING_IMAGES[i % WEDDING_IMAGES.length]}
+      alt="Wedding detail"
+    />
+  </div>
+))}      
+        {/* {FLOATS.map((f, i) => (
+          <div key={i} className="float" style={{ left: f.l, right: f.r, width: f.w, height: f.h, animationDuration: `${f.d}s`, animationDelay: `${f.dl}s` }}>
+            <img src={img(f.s, 200, 260)} />
+          </div>
+        ))} */}
         <div className="center d-flex flex-column justify-content-center">
           <div className="row d-flex flex-row justify-content-center align-items-center">
             <div className="col-lg-3"></div>
@@ -279,12 +250,205 @@ function Home() {
               <h2 className="reveal title">Event Organizer</h2>
               <br />
               <div className="pics">
-                <img className="card-red reveal" src={char1} />
-                <img className="reveal" src={char2} style={{ marginTop: "40px" }} />
+                <img className="card-red reveal" src={char1} alt="Event organizer" />
+                <img className="reveal" src={char2} alt="Event organizer" style={{ marginTop: "40px" }} />
               </div>
             </div>
             <div className="col-lg-3"></div>
           </div>
+        </div>
+      </section>
+
+      {/* REGISTRY LOGOS - AUTOMATIC SLIDER + PHOTO GALLERY - MANUAL SLIDER */}
+      <section className="registry-gallery">
+        <style>{`
+          .registry-gallery {
+            background: #fff;
+            color: #242424;
+            overflow: hidden;
+          }
+          .registry-top {
+            padding: 58px 20px 70px;
+            text-align: center;
+          }
+          .registry-heading {
+            margin: 0 auto 8px;
+            font-family: Georgia, serif;
+            font-size: clamp(27px, 3vw, 36px);
+            font-weight: 700;
+          }
+          .registry-ornament {
+            width: 330px;
+            max-width: 80%;
+            height: 14px;
+            margin: 0 auto 20px;
+            position: relative;
+            border-top: 1px solid #e85b60;
+          }
+          .registry-ornament:before,
+          .registry-ornament:after {
+            content: "❧";
+            position: absolute;
+            top: -15px;
+            color: #e85b60;
+            font-size: 23px;
+          }
+          .registry-ornament:before { left: 0; }
+          .registry-ornament:after { right: 0; transform: scaleX(-1); }
+          .registry-description {
+            max-width: 600px;
+            margin: 0 auto 48px;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.8;
+          }
+          .registry-window {
+            overflow: hidden;
+            max-width: 920px;
+            margin: 0 auto;
+          }
+          .registry-track {
+            display: flex;
+            width: max-content;
+            gap: 46px;
+            align-items: center;
+            animation: registry-marquee 24s linear infinite;
+          }
+          .registry-window:hover .registry-track {
+            animation-play-state: paused;
+          }
+          .registry-logo {
+            width: 128px;
+            height: 128px;
+            flex: 0 0 128px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #f1f1f1;
+            color: #a5a5a5;
+            background: #fff;
+            font-family: Georgia, serif;
+          }
+          .registry-logo-mark {
+            font-size: 42px;
+            line-height: 1;
+            margin-bottom: 8px;
+          }
+          .registry-logo-name {
+            font-size: 13px;
+            letter-spacing: 4px;
+          }
+          .registry-logo small {
+            font-family: Arial, sans-serif;
+            font-size: 6px;
+            letter-spacing: 1px;
+          }
+          @keyframes registry-marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+          }
+          .gallery-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 0 0 4px;
+          }
+          .gallery-track {
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            cursor: grab;
+          }
+          .gallery-track::-webkit-scrollbar { display: none; }
+          .gallery-track:active { cursor: grabbing; }
+          .gallery-photo {
+            flex: 0 0 clamp(210px, 12.5vw, 280px);
+            height: 238px;
+            object-fit: cover;
+            display: block;
+          }
+          .gallery-arrow {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,.88);
+            color: #333;
+            font-size: 25px;
+            line-height: 1;
+            box-shadow: 0 2px 10px rgba(0,0,0,.15);
+            cursor: pointer;
+          }
+          .gallery-arrow:hover { background: #fff; }
+          .gallery-arrow.prev { left: 14px; }
+          .gallery-arrow.next { right: 14px; }
+          @media (max-width: 767.98px) {
+            .registry-top { padding: 42px 16px 48px; }
+            .registry-description { margin-bottom: 30px; }
+            .registry-track { gap: 18px; }
+            .registry-logo { width: 105px; height: 105px; flex-basis: 105px; }
+            .gallery-photo { flex-basis: 72vw; height: 190px; }
+            .gallery-arrow { width: 36px; height: 36px; }
+          }
+        `}</style>
+
+        <div className="registry-top">
+          <h2 className="registry-heading">Registry Gift</h2>
+          <div className="registry-ornament" />
+          <p className="registry-description">
+            Quisque nec facilisis sem. In at commodo velit. Aliquam tempor volutpat laoreet.
+            Quisque non tellus eleifend arcu gravida aliquam. Vivamus quis consequat nisl.
+          </p>
+
+          <div className="registry-window">
+            <div className="registry-track">
+              {[
+                ["✿", "CULPA", ""],
+                ["S", "S A P H I R E", ""],
+                ["W", "W", "WEDDING"],
+                ["✿", "CULPA", ""],
+                ["♜", "ADVANCE", "EVENTS & CELEBRATIONS"],
+                ["✿", "CULPA", ""],
+                ["S", "S A P H I R E", ""],
+                ["W", "W", "WEDDING"],
+                ["✿", "CULPA", ""],
+                ["♜", "ADVANCE", "EVENTS & CELEBRATIONS"],
+              ].map(([mark, name, sub], i) => (
+                <div className="registry-logo" key={i}>
+                  <span className="registry-logo-mark">{mark}</span>
+                  <span className="registry-logo-name">{name}</span>
+                  {sub && <small>{sub}</small>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="gallery-slider">
+          <button
+            type="button"
+            className="gallery-arrow prev"
+            aria-label="Scroll gallery left"
+            onClick={() => moveGallery(-1)}
+          >‹</button>
+          <div className="gallery-track" ref={galleryTrackRef}>
+            {[...WEDDING_IMAGES, ...WEDDING_IMAGES].map((photo, i) => (
+              <img className="gallery-photo" src={photo} alt="Wedding gallery" key={i} />
+            ))}
+          </div>
+          <button
+            type="button"
+            className="gallery-arrow next"
+            aria-label="Scroll gallery right"
+            onClick={() => moveGallery(1)}
+          >›</button>
         </div>
       </section>
 
@@ -299,7 +463,7 @@ function Home() {
             <div ref={trackRef} className="track">
               {JOURNEY.map((j, i) => (
                 <article key={i} className={"jcard" + (i === active ? " on" : "")}>
-                  <img src={img("j" + i, 400, 300)} />
+                  <img src={img("j" + i, 400, 300)} alt={j.t} />
                   <small>{j.d}</small><h4>{j.t}</h4><p>{j.p}</p>
                 </article>
               ))}
@@ -414,7 +578,7 @@ function Home() {
           {PROJECTS.map((col, ci) => (
             <div className="pcol" key={ci}>
               {col.map(([k, t, s, c]) => (
-                <figure key={k} className="reveal"><img className={c} src={img(k)} /><figcaption>{t}<small>{s}</small></figcaption></figure>
+                <figure key={k} className="reveal"><img className={c} src={img(k)} alt={t} /><figcaption>{t}<small>{s}</small></figcaption></figure>
               ))}
             </div>
           ))}
@@ -428,7 +592,7 @@ function Home() {
           <div>{SERVICES.map(([t, ic]) => (
             <div className="srow reveal" key={t}><span>{ic}</span><div><h5>{t}</h5><p>Facilisi ipsum reprehenderit autem molestiae, nec cumes ut ductus, cras ut aliquam ligula.</p></div></div>
           ))}</div>
-          <img className="reveal" src={img("serv", 700, 500)} />
+          <img className="reveal" src={img("serv", 700, 500)} alt="Wedding venue" />
         </div>
       </section>
 
@@ -442,62 +606,7 @@ function Home() {
             <h3>{S.k}</h3><p>{S.p}</p>
             {[S.a, S.b, S.c].map((x) => <div className="row" key={x[0]}><small>{x[0]}</small><b>{x[1]}</b></div>)}
           </div>
-          <img key={step} src={img("day" + step, 800, 600)} />
-        </div>
-      </section>
-
-      {/* REGISTRY LOGOS - AUTOMATIC SLIDER + PHOTO GALLERY - MANUAL SLIDER */}
-      <section className="registry-gallery">
-        <div className="registry-top">
-          <h2 className="registry-heading">Registry Gift</h2>
-          <div className="registry-ornament" />
-          <p className="registry-description">
-            Quisque nec facilisis sem. In at commodo velit. Aliquam tempor volutpat laoreet.
-            Quisque non tellus eleifend arcu gravida aliquam. Vivamus quis consequat nisl.
-          </p>
-
-          <div className="registry-window">
-            <div className="registry-track">
-              {[
-                ["✿", "CULPA", ""],
-                ["S", "S A P H I R E", ""],
-                ["W", "W", "WEDDING"],
-                ["✿", "CULPA", ""],
-                ["♜", "ADVANCE", "EVENTS & CELEBRATIONS"],
-                ["✿", "CULPA", ""],
-                ["S", "S A P H I R E", ""],
-                ["W", "W", "WEDDING"],
-                ["✿", "CULPA", ""],
-                ["♜", "ADVANCE", "EVENTS & CELEBRATIONS"],
-              ].map(([mark, name, sub], i) => (
-                <div className="registry-logo" key={i}>
-                  <span className="registry-logo-mark">{mark}</span>
-                  <span className="registry-logo-name">{name}</span>
-                  {sub && <small>{sub}</small>}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="gallery-slider">
-          <button
-            type="button"
-            className="gallery-arrow prev"
-            aria-label="Scroll gallery left"
-            onClick={() => moveGallery(-1)}
-          >‹</button>
-          <div className="gallery-track" ref={galleryTrackRef}>
-            {[...Gallery_IMAGES, ...Gallery_IMAGES].map((photo, i) => (
-              <img className="gallery-photo" src={photo} alt="Wedding gallery" key={i} />
-            ))}
-          </div>
-          <button
-            type="button"
-            className="gallery-arrow next"
-            aria-label="Scroll gallery right"
-            onClick={() => moveGallery(1)}
-          >›</button>
+          <img key={step} src={img("day" + step, 800, 600)} alt={S.k} />
         </div>
       </section>
     </>
@@ -534,7 +643,7 @@ function Events() {
       <section className="events">
         {EVENTS.map(([k, t, d, tm, v, txt], i) => (
           <article key={t} className={"erow reveal" + (i % 2 ? " rev" : "")}>
-            <img className={"eshape e" + ((i % 4) + 1)} src={img(k)} />
+            <img className={"eshape e" + ((i % 4) + 1)} src={img(k)} alt={t} />
             <div className="etxt">
               <span className="edate">{d}</span><h3>{t}</h3><p>{txt}</p>
               <div className="row"><small>Time</small><b>{tm}</b></div>
@@ -562,7 +671,7 @@ function Contact() {
         <div className="cinfo reveal">
           <h2>Let’s plan your<br />big day together</h2>
           <p>Whether it is an intimate ceremony or a grand celebration, our team will take care of every detail.</p>
-          {[["📍", "Location", "Rufi Lake Drive"], ["📞", "Phone", "+(92) 316 – 2290 197"], ["✉️", "Email", "hi@wedfully.com"], ["🕘", "Working Hours", "Mon – Sat, 10:00 AM – 7:00 PM"]].map(([ic, t, v]) => (
+          {[["📍", "Location", "1121 Costanza Lakeside, Lake Como"], ["📞", "Phone", "+(123) 456 – 789 00"], ["✉️", "Email", "hi@wedfully.com"], ["🕘", "Working Hours", "Mon – Sat, 10:00 AM – 7:00 PM"]].map(([ic, t, v]) => (
             <div className="citem" key={t}><span>{ic}</span><div><h5>{t}</h5><p>{v}</p></div></div>
           ))}
         </div>
@@ -605,7 +714,7 @@ function Footer() {
       <div className="container fgrid">
         <div className="row">
           <div className="col-sm-12 col-md-3 col-lg-3">
-            <b className="logo big"><img src={logoWhite} alt="" /></b>
+            <b className="logo big"><img src={logoWhite} alt="Rafa Events logo" /></b>
           </div>
           <div className="col-sm-12 col-md-3 col-lg-3" style={{ paddingTop: "15px" }}>
             <h6>Quick Links</h6>
@@ -616,10 +725,10 @@ function Footer() {
             <a href="#home">Event Catalogue</a>
           </div>
           <div className="col-sm-12 col-md-3 col-lg-3" style={{ paddingTop: "15px" }}>
-            <h6>About Us</h6><a>Bridesmaids</a><a>November 12, 2026</a><a>Groomsmen</a>
+            <h6>About Us</h6><span>Bridesmaids</span><span>November 12, 2026</span><span>Groomsmen</span>
           </div>
           <div className="col-sm-12 col-md-3 col-lg-3" style={{ paddingTop: "15px" }}>
-            <h6>Location</h6><a>Costanza Lake</a><a>+(123) 456 – 789 00</a><a>hi@wedfully.com</a>
+            <h6>Location</h6><span>Costanza Lake</span><span>+(123) 456 – 789 00</span><span>hi@wedfully.com</span>
           </div>
         </div>
         <p className="copy">© 2026 Asad. All rights reserved.</p>
