@@ -23,6 +23,15 @@ import w12 from "./images/w12.jpg";
 import w13 from "./images/w13.jpg";
 import w14 from "./images/w14.jpg";
 
+import g1 from "./images/g1.png";
+import g2 from "./images/g2.png";
+import g3 from "./images/g3.png";
+import g4 from "./images/g4.png";
+import g5 from "./images/g5.png";
+import g6 from "./images/g6.png";
+import g7 from "./images/g7.png";
+import g8 from "./images/g8.png";
+
 
 const fl = (p, c) => p.map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c[i % c.length]}"/>`).join("");
 const star = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -22 L6 -6 L22 0 L6 6 L0 22 L-6 6 L-22 0 L-6 -6Z" fill="#fff"/>`;
@@ -119,6 +128,11 @@ const Corner = ({ c }) => (
   </svg>
 );
 
+const Gallery_IMAGES = [
+  g1, g2, g3, g4, g5, g6, g7,
+  w8
+];
+
 const WEDDING_IMAGES = [
   w1, w2, w3, w4, w5, w6, w7,
   w8, w9, w10, w11, w12, w13, w14
@@ -158,7 +172,15 @@ function Home() {
   const [active, setActive] = useState(0);
   const [step, setStep] = useState(0);
   const [sent, setSent] = useState(false);
+  const galleryTrackRef = useRef(null);
 
+  const moveGallery = (direction) => {
+    if (!galleryTrackRef.current) return;
+    galleryTrackRef.current.scrollBy({
+      left: direction * Math.max(260, galleryTrackRef.current.clientWidth * 0.7),
+      behavior: "smooth",
+    });
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -231,30 +253,25 @@ function Home() {
 
       {/* 2. SAVE THE DATE */}
       <section id="save" className="save">
-{FLOATS.map((f, i) => (
-  <div
-    key={i}
-    className="float"
-    style={{
-      left: f.l,
-      right: f.r,
-      width: f.w,
-      height: f.h,
-      animationDuration: `${f.d}s`,
-      animationDelay: `${f.dl}s`
-    }}
-  >
-    <img
-      src={WEDDING_IMAGES[i % WEDDING_IMAGES.length]}
-      alt="Wedding"
-    />
-  </div>
-))}      
-        {/* {FLOATS.map((f, i) => (
-          <div key={i} className="float" style={{ left: f.l, right: f.r, width: f.w, height: f.h, animationDuration: `${f.d}s`, animationDelay: `${f.dl}s` }}>
-            <img src={img(f.s, 200, 260)} />
-          </div>
-        ))} */}
+      {FLOATS.map((f, i) => (
+        <div
+          key={i}
+          className="float"
+          style={{
+            left: f.l,
+            right: f.r,
+            width: f.w,
+            height: f.h,
+            animationDuration: `${f.d}s`,
+            animationDelay: `${f.dl}s`
+          }}
+        >
+          <img
+            src={WEDDING_IMAGES[i % WEDDING_IMAGES.length]}
+            alt="Wedding"
+          />
+        </div>
+      ))}      
         <div className="center d-flex flex-column justify-content-center">
           <div className="row d-flex flex-row justify-content-center align-items-center">
             <div className="col-lg-3"></div>
@@ -428,6 +445,61 @@ function Home() {
           <img key={step} src={img("day" + step, 800, 600)} />
         </div>
       </section>
+
+      {/* REGISTRY LOGOS - AUTOMATIC SLIDER + PHOTO GALLERY - MANUAL SLIDER */}
+      <section className="registry-gallery">
+        <div className="registry-top">
+          <h2 className="registry-heading">Registry Gift</h2>
+          <div className="registry-ornament" />
+          <p className="registry-description">
+            Quisque nec facilisis sem. In at commodo velit. Aliquam tempor volutpat laoreet.
+            Quisque non tellus eleifend arcu gravida aliquam. Vivamus quis consequat nisl.
+          </p>
+
+          <div className="registry-window">
+            <div className="registry-track">
+              {[
+                ["✿", "CULPA", ""],
+                ["S", "S A P H I R E", ""],
+                ["W", "W", "WEDDING"],
+                ["✿", "CULPA", ""],
+                ["♜", "ADVANCE", "EVENTS & CELEBRATIONS"],
+                ["✿", "CULPA", ""],
+                ["S", "S A P H I R E", ""],
+                ["W", "W", "WEDDING"],
+                ["✿", "CULPA", ""],
+                ["♜", "ADVANCE", "EVENTS & CELEBRATIONS"],
+              ].map(([mark, name, sub], i) => (
+                <div className="registry-logo" key={i}>
+                  <span className="registry-logo-mark">{mark}</span>
+                  <span className="registry-logo-name">{name}</span>
+                  {sub && <small>{sub}</small>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="gallery-slider">
+          <button
+            type="button"
+            className="gallery-arrow prev"
+            aria-label="Scroll gallery left"
+            onClick={() => moveGallery(-1)}
+          >‹</button>
+          <div className="gallery-track" ref={galleryTrackRef}>
+            {[...Gallery_IMAGES, ...Gallery_IMAGES].map((photo, i) => (
+              <img className="gallery-photo" src={photo} alt="Wedding gallery" key={i} />
+            ))}
+          </div>
+          <button
+            type="button"
+            className="gallery-arrow next"
+            aria-label="Scroll gallery right"
+            onClick={() => moveGallery(1)}
+          >›</button>
+        </div>
+      </section>
     </>
   );
 }
@@ -490,7 +562,7 @@ function Contact() {
         <div className="cinfo reveal">
           <h2>Let’s plan your<br />big day together</h2>
           <p>Whether it is an intimate ceremony or a grand celebration, our team will take care of every detail.</p>
-          {[["📍", "Location", "1121 Costanza Lakeside, Lake Como"], ["📞", "Phone", "+(123) 456 – 789 00"], ["✉️", "Email", "hi@wedfully.com"], ["🕘", "Working Hours", "Mon – Sat, 10:00 AM – 7:00 PM"]].map(([ic, t, v]) => (
+          {[["📍", "Location", "Rufi Lake Drive"], ["📞", "Phone", "+(92) 316 – 2290 197"], ["✉️", "Email", "hi@wedfully.com"], ["🕘", "Working Hours", "Mon – Sat, 10:00 AM – 7:00 PM"]].map(([ic, t, v]) => (
             <div className="citem" key={t}><span>{ic}</span><div><h5>{t}</h5><p>{v}</p></div></div>
           ))}
         </div>
