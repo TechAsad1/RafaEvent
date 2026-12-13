@@ -246,8 +246,7 @@ function Home() {
       ))}
         <div className="center d-flex flex-column justify-content-center">
           <div className="row d-flex flex-row justify-content-center align-items-center">
-            <div className="col-lg-3"></div>
-            <div className="col-lg-6 d-flex flex-column align-items-center">
+            <div className="col-lg-12 d-flex flex-column align-items-center">
               <h2 className="reveal title">Event Organizer</h2>
               <br />
               <div className="pics">
@@ -255,7 +254,6 @@ function Home() {
                 <img className="reveal" src={char2} alt="Wedding event organizer" style={{ marginTop: "40px" }} />
               </div>
             </div>
-            <div className="col-lg-3"></div>
           </div>
         </div>
       </section>
