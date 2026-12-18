@@ -4,7 +4,6 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import bgPrice from "./images/bgPrice.png";
 import bgFooter from "./images/bgFooter.png";
 import logoWhite from "./images/logoWhite.png";
-import logo from "./images/logo.png";
 import char1 from "./images/char1.png";
 import char2 from "./images/char2.png";
 import bgVideo from "./video/bgVideo.mp4";
