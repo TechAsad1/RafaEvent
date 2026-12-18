@@ -4,9 +4,11 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import bgPrice from "./images/bgPrice.png";
 import bgFooter from "./images/bgFooter.png";
 import logoWhite from "./images/logoWhite.png";
+import logo from "./images/logo.png";
 import char1 from "./images/char1.png";
 import char2 from "./images/char2.png";
 import bgVideo from "./video/bgVideo.mp4";
+import { FaWhatsapp } from "react-icons/fa";
 
 import w1 from "./images/w1.jpg";
 import w2 from "./images/w2.jpg";
@@ -106,8 +108,7 @@ function HeroBg() {
     };
     draw(); return () => { cancelAnimationFrame(id); window.removeEventListener("resize", fit); };
   }, [fail]);
-  return fail ? <canvas ref={cv} className="herobg" />
-    : <video ref={vid} className="herobg" autoPlay muted loop playsInline src={bgVideo} onError={() => setFail(true)} />;
+  return <video ref={vid} className="herobg" autoPlay muted loop playsInline src={bgVideo} onError={() => setFail(true)} />;
 }
 
 const Gallery_IMAGES = [
@@ -532,7 +533,7 @@ function Contact() {
         <div className="cinfo reveal">
           <h2>Let’s plan your<br />big day together</h2>
           <p>Whether it is an intimate ceremony or a grand celebration, our team will take care of every detail.</p>
-          {[["📍", "Location", "Rufi Lake Drive"], ["📞", "Phone", "+(91) 316 – 2290 197"], ["✉️", "Email", "hi@wedfully.com"], ["🕘", "Working Hours", "Mon – Sat, 10:00 AM – 7:00 PM"]].map(([ic, t, v]) => (
+          {[["📍", "Location", "Rufi Lake Drive"], [<FaWhatsapp />, "Phone", "+(91) 316 – 2290 197"], ["✉️", "Email", "hi@wedfully.com"], ["🕘", "Working Hours", "Mon – Sat, 10:00 AM – 10:00 PM"]].map(([ic, t, v]) => (
             <div className="citem" key={t}><span>{ic}</span><div><h5>{t}</h5><p>{v}</p></div></div>
           ))}
         </div>
@@ -589,7 +590,11 @@ function Footer() {
             <h6>About Us</h6><span>Bridesmaids</span><span>November 12, 2026</span><span>Groomsmen</span>
           </div>
           <div className="col-sm-12 col-md-3 col-lg-3" style={{ paddingTop: "15px" }}>
-            <h6>Location</h6><span>Costanza Lake</span><a href="tel:+12345678900">+(123) 456 – 789 00</a><a href="mailto:hi@wedfully.com">hi@wedfully.com</a>
+            <h6>Location</h6><span>Rufi Lake Drive</span>
+            <a href="tel:+12345678900">
+            <FaWhatsapp /> +(91) 316 – 2290 197
+            </a>
+            <a href="mailto:hi@wedfully.com">hi@wedfully.com</a>
           </div>
         </div>
         <p className="copy">© 2026 Asad. All rights reserved.</p>
